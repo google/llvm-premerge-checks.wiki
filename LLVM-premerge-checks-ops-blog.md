@@ -17,5 +17,5 @@
     `error: The system cannot find the file specified. (os error 2)`
   * Analyzing with [Process Monitor](https://docs.microsoft.com/en-us/sysinternals/downloads/procmon) did not reveal what the problem might be. 
   * I'll try this workaround: in `run_ninja.py` check if sccache can be started, if it fails and contains "timeout" in the error message: wipe the cache directory.
-  * I created a bug report: 
+  * I created a [bug report](https://github.com/mozilla/sccache/issues/739).
 * One Linux agent ran out of disk space, created issue [174](https://github.com/google/llvm-premerge-checks/issues/174) for this. It was the first time I was that happening.
