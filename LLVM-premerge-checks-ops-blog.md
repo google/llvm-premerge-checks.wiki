@@ -2,8 +2,20 @@
 
 * Windows builds were failing on agent2, with a sccache timout. The other agents are doing fine so far.
   * I've seen that before and wasn't able to reproduce it.
-  * Hypothesis 1: If the sccache on disk cache is getting too big, it takes too long to start a new sccache process.
-    * On disk cache sizes:
-      * agent1: 55k files, 3.0 GB
-      * agent2: 62k files, 3.9 GB
-* One Linux agent ran out of disk space, created issue [174](https://github.com/google/llvm-premerge-checks/issues/174) for this.
+  * reproducing the problem: login to agent2, `docker exec -it agent-windows-jenkins powershell` into the container and run:
+      ```powershell
+      PS C:\ws> $Env:SCCACHE_DIR = "C:\\ws\\sccache"
+      PS C:\ws> sccache --start-server
+      Starting sccache server...
+      error: Timed out waiting for server startup
+      PS C:\ws> echo $LASTEXITCODE
+      2
+      ```
+  * The problem does not occur when using an empty SCCACHE_DIR.
+  * After deleting the SCCACHE_DIR dir, the problem disappears. 
+  * Enabling logging by setting the environment variable ` $Env:SCCACHE_ERROR_LOG="C:\ws\sccache.log"` creates this in the log file:
+    `error: The system cannot find the file specified. (os error 2)`
+  * Analyzing with [Process Monitor](https://docs.microsoft.com/en-us/sysinternals/downloads/procmon) did not reveal what the problem might be. 
+  * I'll try this workaround: in `run_ninja.py` check if sccache can be started, if it fails and contains "timeout" in the error message: wipe the cache directory.
+  * I created a bug report: 
+* One Linux agent ran out of disk space, created issue [174](https://github.com/google/llvm-premerge-checks/issues/174) for this. It was the first time I was that happening.
