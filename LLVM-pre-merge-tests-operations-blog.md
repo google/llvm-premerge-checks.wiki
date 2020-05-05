@@ -1,3 +1,12 @@
+# 2020-05-05
+* Windows builds on master are failing because of MLIR, notified the MLIR build cops.
+* other builds look fine
+* not part of pre-merge testing, mentioning it here anyway:
+  * [mlir-nvidia build bot](http://lab.llvm.org:8011/builders/mlir-nvidia) was offline for a week, nobody noticed/complained.
+  * From the logs: buildbot agent has lost connection to the server and shut down.
+  * However systemd did _not_ restart the service, not sure why that is.
+  * I manually started the service, drained the build queue and the agent is up and running again.
+
 # 2020-05-04
 
 * Windows builds were failing on agent2, with a sccache timout. The other agents are doing fine so far.
