@@ -1,3 +1,13 @@
+# 2020-05-06
+* investigated [#176](https://github.com/google/llvm-premerge-checks/issues/176)
+* re-configured Phabricator to now use the split patch/Linux pipelines, as we have them for BETA testers.
+  * re-configured the Harbormaster [plan](https://reviews.llvm.org/harbormaster/plan/4/)
+  * Windows is **not** yet enabled for non-beta testers.
+  * first builds are getting triggered:
+    * https://jenkins.llvm-merge-guard.org/job/apply_patch/
+    * https://jenkins.llvm-merge-guard.org/job/amd64_debian_testing_clang/
+  * disabled the [old pipeline](https://jenkins.llvm-merge-guard.org/job/amd64_debian_testing_clang8/), but did not yet delete it so we can turn it back on
+
 # 2020-05-05
 * Windows builds on master are failing because of MLIR, notified the MLIR build cops.
 * other builds look fine
