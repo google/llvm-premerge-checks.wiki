@@ -8,6 +8,10 @@
     * https://jenkins.llvm-merge-guard.org/job/amd64_debian_testing_clang/
   * disabled the [old pipeline](https://jenkins.llvm-merge-guard.org/job/amd64_debian_testing_clang8/), but did not yet delete it so we can turn it back on
   * updated the [user documentation](https://github.com/google/llvm-premerge-checks/edit/master/docs/user_doc.md)
+* Looking at some [statistics](https://docs.google.com/spreadsheets/d/1eyESQh1n0V0RpAoZ8T8-KP2JzJgFFKWsl69YQhX9bnA/edit?usp=sharing) for the Windows builds with sccache enabled: 
+  * Moving from 16 core machines to 32 cores is not a big difference when caching workes fine, for 80th percentile of build times, the speedup is 1.26x
+  * When caching fails 32 cores are clearly faster, for 90th percentile of build times the speedup is 2.08x.
+  * As a conclusion, I would use 16 core machines and see how build times develop over longer periods of time.
 
 # 2020-05-05
 * Windows builds on master are failing because of MLIR, notified the MLIR build cops.
