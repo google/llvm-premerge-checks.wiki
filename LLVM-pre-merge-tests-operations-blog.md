@@ -11,6 +11,7 @@
 * Looking at some [statistics](https://docs.google.com/spreadsheets/d/1eyESQh1n0V0RpAoZ8T8-KP2JzJgFFKWsl69YQhX9bnA/edit?usp=sharing) for the Windows builds with sccache enabled: 
   * Moving from 16 core machines to 32 cores is not a big difference when caching workes fine, for 80th percentile of build times, the speedup is 1.26x
   * When caching fails 32 cores are clearly faster, for 90th percentile of build times the speedup is 2.08x.
+  * VM pricing is linear in the number of cores: for the price of one 32 core machine, we can also have two 16 core machines
   * As a conclusion, I would use 16 core machines and see how build times develop over longer periods of time.
 
 # 2020-05-05
