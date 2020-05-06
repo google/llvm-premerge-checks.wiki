@@ -7,6 +7,7 @@
     * https://jenkins.llvm-merge-guard.org/job/apply_patch/
     * https://jenkins.llvm-merge-guard.org/job/amd64_debian_testing_clang/
   * disabled the [old pipeline](https://jenkins.llvm-merge-guard.org/job/amd64_debian_testing_clang8/), but did not yet delete it so we can turn it back on
+  * updated the [user documentation](https://github.com/google/llvm-premerge-checks/edit/master/docs/user_doc.md)
 
 # 2020-05-05
 * Windows builds on master are failing because of MLIR, notified the MLIR build cops.
