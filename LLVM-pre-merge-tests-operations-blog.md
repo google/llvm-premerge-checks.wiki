@@ -16,6 +16,7 @@
   * Linux and Windows builds are nowhere to be found on Jenkins.
   * It looks like these jobs were lost in the Jenkins queue. It's the first time I've seen that happen.
 * reinstalled cert-manager as current version v0.10.1 was outdated and cert for buildkite integration at http://build.llvm-merge-guard.org was not issued correctly. Build plans for premerge checks were disabled for ~30 minutes. [full log](https://gist.github.com/metaflow/371a249b8e4234905002f67916963fb0)
+* Re-enabled lldb project on Linux. The failing tests were fixed.
 
 # 2020-05-06
 * investigated [#176](https://github.com/google/llvm-premerge-checks/issues/176)
