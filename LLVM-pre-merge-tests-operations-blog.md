@@ -10,7 +10,11 @@
   * Some LLVM Windows build are also failing, but for different reasons...
   * I can't find a bug in the infrastructure, so I'll keep observing this.
 * Buildkite.com is down because of database maintenance.
-
+* [Buildable](https://reviews.llvm.org/harbormaster/build/65099/) for [D78743](https://reviews.llvm.org/D78743) stuck for >20 hours.
+  * Branch was created, but Linux and Windows Builds never returned results.
+  * Phabricator log shows build was triggered.
+  * Linux and Windows builds are nowhere to be found on Jenkins.
+  * It looks like these jobs were lost in the Jenkins queue. It's the first time I've seen that happen.
 
 # 2020-05-06
 * investigated [#176](https://github.com/google/llvm-premerge-checks/issues/176)
