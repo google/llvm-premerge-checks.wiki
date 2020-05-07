@@ -1,3 +1,17 @@
+# 2020-05-07
+* All Phabricator windows builds (at least build [35](https://jenkins.llvm-merge-guard.org/job/BETA_amd64_windows_visualstudio/35/) through 39) on Agent1 seem to be failing with the same error.
+  * Master branch on Agent4 is doing fine.
+  * Took Agent1 offline and restarted build 39 so it gets executed on a different machine: [build 41](https://jenkins.llvm-merge-guard.org/job/BETA_amd64_windows_visualstudio/41/). 
+    * That build also failed on Agent4 with the same failing tests. So it's not the machine.
+    * Agent1 does not have any obvious hanging processes, git reports working directory as clean.
+  * Maybe a problem with path lengths again? 
+    * path length for failing file was ~120 chararacters, should also not be the problem...
+  * Linux builds are doing fine.
+  * Some LLVM Windows build are also failing, but for different reasons...
+  * I can't find a bug in the infrastructure, so I'll keep observing this.
+* Buildkite.com is down because of database maintenance.
+
+
 # 2020-05-06
 * investigated [#176](https://github.com/google/llvm-premerge-checks/issues/176)
 * re-configured Phabricator to now use the split patch/Linux pipelines, as we have them for BETA testers.
