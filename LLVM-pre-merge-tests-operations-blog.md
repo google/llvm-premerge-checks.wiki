@@ -1,3 +1,14 @@
+# 2020-05-08
+* preparing for Windows rollout to everyone
+  * Production has about 120 builds per day, beta testing around 40. So the difference is 3x.
+  * We now have 6 windows agents for Jenkins (numbers 1,2,4,5,6,7). 
+    * configuration of these : n1-standard-16 (16 vCPUs, 60 GB memory) with local scratch SSD
+    * Agent 3 is working for Buildkite, still using the old setup with 32 cores.
+    * I hope this enough to cover the additional Windows build load.
+  * We have 2 sets of `Jenkinsfile`s and build jobs one for beta testing and one for everyone. The ones for beta testing have the prefix `BETA`. This way we can roll out changes separately to beta testing and productions.
+  * On top of that we have one build job for Linux and Windows each building the master branch every 4 hours.
+  * I cleaned up the old build jobs and `Jenkinsfile`s.
+
 # 2020-05-07
 * All Phabricator windows builds (at least build [35](https://jenkins.llvm-merge-guard.org/job/BETA_amd64_windows_visualstudio/35/) through 39) on Agent1 seem to be failing with the same error.
   * Master branch on Agent4 is doing fine.
