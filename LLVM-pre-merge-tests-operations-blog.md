@@ -8,6 +8,7 @@
   * We have 2 sets of `Jenkinsfile`s and build jobs one for beta testing and one for everyone. The ones for beta testing have the prefix `BETA`. This way we can roll out changes separately to beta testing and productions.
   * On top of that we have one build job for Linux and Windows each building the master branch every 4 hours.
   * I cleaned up the old build jobs and `Jenkinsfile`s.
+* deployed new pipeline `daily-cleanup` to delete [branches](https://github.com/llvm-premerge-tests/llvm-project/branches) older than 30 days.
 
 # 2020-05-07
 * All Phabricator windows builds (at least build [35](https://jenkins.llvm-merge-guard.org/job/BETA_amd64_windows_visualstudio/35/) through 39) on Agent1 seem to be failing with the same error.
