@@ -5,7 +5,8 @@
     * That build also failed on Agent4 with the same failing tests. So it's not the machine.
     * Agent1 does not have any obvious hanging processes, git reports working directory as clean.
   * Maybe a problem with path lengths again? 
-    * path length for failing file was ~120 chararacters, should also not be the problem...
+    * path length for failing file was ~120 characters, should also not be the problem...
+    * **But it was. When moving the builds to a shorter path `C:\ws\beta` the builds started passing again.**
   * Linux builds are doing fine.
   * Some LLVM Windows build are also failing, but for different reasons...
   * I can't find a bug in the infrastructure, so I'll keep observing this.
