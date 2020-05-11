@@ -7,6 +7,10 @@
   * So I added the file and restarted the docker containers.  
   * Also triggered `master_windows_visualstudio` uilds on all machines to check the results.
 * The new [daily-cleanup job](https://jenkins.llvm-merge-guard.org/job/daily-cleanup/) worked well over the weekend.
+* Created some charts on [peak hours and days](https://docs.google.com/spreadsheets/d/1eyESQh1n0V0RpAoZ8T8-KP2JzJgFFKWsl69YQhX9bnA/edit#gid=1630089008) based one the recent builds.
+  * Saturday and Sunday are quite slow, Tuesday is the most busy day
+  * It would definetely make sense to scale the number of workers, either based on the build load or on the day of the week.
+  * I looked into scaling the number of agents, but I would wait with that until we've moved to Buildkite see [#70](https://github.com/google/llvm-premerge-checks/issues/70#issuecomment-626689521) for details.
 
 # 2020-05-08
 * preparing for Windows rollout to everyone
