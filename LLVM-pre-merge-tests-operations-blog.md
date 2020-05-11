@@ -1,3 +1,13 @@
+# 2020-05-11
+* lldb tests are failing on Linux, while they pass on my workstation. Disabled lldb again.
+  * [full log](https://results.llvm-merge-guard.org/master_debian_clang8-2284/console-log.txt)
+  * Pinged Eric and Pavel on what to do.
+* Some Windows agent were failing while uploading results to GCS as I forgot to copy the `.boto` file to `c:\credentails`. 
+  * The file is "hidden" and is not copied by defaul in the Windows explorer. 
+  * So I added the file and restarted the docker containers.  
+  * Also triggered `master_windows_visualstudio` uilds on all machines to check the results.
+* The new [daily-cleanup job](https://jenkins.llvm-merge-guard.org/job/daily-cleanup/) worked well over the weekend.
+
 # 2020-05-08
 * preparing for Windows rollout to everyone
   * Production has about 120 builds per day, beta testing around 40. So the difference is 3x.
