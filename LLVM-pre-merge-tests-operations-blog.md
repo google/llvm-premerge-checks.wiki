@@ -1,3 +1,9 @@
+# 2020-05-12
+* Windows build times (including queing) are between 15 and 100 minutes. 
+  * Maybe we should add one or two more machines.
+  * I'll keep observing this for some more time.
+* fixed [#181](https://github.com/google/llvm-premerge-checks/issues/181)
+
 # 2020-05-11
 * lldb tests are failing on Linux, while they pass on my workstation. Disabled lldb again.
   * [full log](https://results.llvm-merge-guard.org/master_debian_clang8-2284/console-log.txt)
@@ -11,6 +17,7 @@
   * Saturday and Sunday are quite slow, Tuesday is the most busy day
   * It would definetely make sense to scale the number of workers, either based on the build load or on the day of the week.
   * I looked into scaling the number of agents, but I would wait with that until we've moved to Buildkite see [#70](https://github.com/google/llvm-premerge-checks/issues/70#issuecomment-626689521) for details.
+* Enabled Windows builds for all users and sent out [email](http://lists.llvm.org/pipermail/llvm-dev/2020-May/141497.html).
 
 # 2020-05-08
 * preparing for Windows rollout to everyone
