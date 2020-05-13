@@ -1,3 +1,6 @@
+# 2020-05-13
+* Servers seem to be doing fine, not problems so far. This is the first day in quite some time without new Windows issues...
+
 # 2020-05-12
 * Windows build times (including queing) are between 15 and 100 minutes. 
   * Maybe we should add one or two more machines.
