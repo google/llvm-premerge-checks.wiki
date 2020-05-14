@@ -1,3 +1,18 @@
+# 2020-04-14
+* No major issues.
+* To further optimize the tests we would need better metrics and monitoring:
+  * We sometimes have [long queuing times](https://jenkins.llvm-merge-guard.org/job/apply_patch/buildTimeTrend) for `apply_patch` in Jenkins. I've seen up to 1 hour of queueing.
+    * Maybe we should add 2 `n2-standard-1` machines for these small jobs to take the load off the large build machines and get them done quickly. This would also be useful on Buildkite. I'm not sure what the IO performance of such a machine a persistent SSD instead of the local SSD would be.
+  * I enabled timestamps in the build logs a few days back, so now we can extract the queuing times from these build logs (time between `Waiting for next available.*` and `Running on .*`):
+    ```
+    00:00:16.413  Waiting for next available executor on ‘linux’
+    01:18:15.398  Running on agent-debian-testing-ssd-76469c58dd-xm76d-20d26a14 in /mnt/disks/ssd0/agent/workspace/apply_patch
+    ```
+  * There ware also 2 timeouts ([1](http://results.llvm-merge-guard.org/amd64_debian_testing_clang-428), [2](http://results.llvm-merge-guard.org/amd64_debian_testing_clang-422)) on Linux builds. We should also crate a metric for this. In both cases the tests never finished.
+    ```
+    Cancelling nested steps due to timeout
+    ```
+
 # 2020-05-13
 * Servers seem to be doing fine, not problems so far. This is the first day in quite some time without new Windows issues...
 
