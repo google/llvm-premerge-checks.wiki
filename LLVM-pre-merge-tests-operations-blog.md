@@ -1,3 +1,16 @@
+# 2020-05-25
+* Windows build logs are not accessable any more [#187](https://github.com/google/llvm-premerge-checks/issues/187)
+  * If you now open the URL from a browser in private mode, you are required to log in with a Google account. This is not the intention! I am very sure that this used to work before.
+  * I double checked the GCS bucket configuration against the documentation and everything looks good.
+  * The bucket is also listed as "Public to internet".
+  * I created a ticket for that: b/157393846
+* Checked on the `daily-cleanup` job and that seems to be doning fine. We have around 1.900 open branches on the github repo.
+* Checked on the build times (Jenkins only):
+  * Linux: 11-40 minutes
+  * Windows: 17-80 minutes
+    * The [slowest build](https://jenkins.llvm-merge-guard.org/job/amd64_windows_visualstudio/871/) there was actually that slow. 50 min `ninja all`, 26 min `ninja check-all`. The queing time was only 3 secs. sccache was enabled.
+    * So to speed up this job, we need to speed up compile times.
+
 # 2020-05-20
 * Fixed missing depenency for libc in 'llvm-dependencies.yaml'.
 
