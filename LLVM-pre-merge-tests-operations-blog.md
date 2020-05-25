@@ -1,4 +1,7 @@
-# 2020-04-14
+# 2020-05-20
+* Fixed missing depenency for libc in 'llvm-dependencies.yaml'.
+
+# 2020-05-14
 * No major issues.
 * To further optimize the tests we would need better metrics and monitoring:
   * We sometimes have [long queuing times](https://jenkins.llvm-merge-guard.org/job/apply_patch/buildTimeTrend) for `apply_patch` in Jenkins. I've seen up to 1 hour of queueing.
