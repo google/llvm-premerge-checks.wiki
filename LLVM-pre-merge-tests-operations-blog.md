@@ -1,3 +1,11 @@
+# 2020-05-27
+* Got feedback on b/157393846: 
+  * There are different APIs for storage access. For anonymous access we're supposed to use:  https://storage.googleapis.com/llvm-premerge-checks/results/amd64_windows_visualstudio-530/console-log.txt 
+  * This works on my machine in Incognito Mode in Chrome. I replied to #187, to have the user check it as well.
+  * If that works, we just need to update the URLs in the reports we're creating.
+* Builds on Jenkins looking good, did not see and infrastructure issues there.
+
+
 # 2020-05-25
 * Windows build logs are not accessable any more [#187](https://github.com/google/llvm-premerge-checks/issues/187)
   * If you now open the URL from a browser in private mode, you are required to log in with a Google account. This is not the intention! I am very sure that this used to work before.
