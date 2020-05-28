@@ -12,6 +12,11 @@
   * As we have "only" 30 restarts for 4000 failed readyness probes, the service seems to recover most of the time.
   * Hypothesis: Jenkins is sometimes too slow to respond to the health check so it fails.
     * So I installed a server monitoring plugin: https://jenkins.llvm-merge-guard.org/monitoring . Maybe this gives us some data if we have a performance issue at our hands.
+* Jenkins metrics show lots of 503 errors, CPUs maxing out at 50%, Ram usage at 75%. 
+  * http requests take up to 110 sec!
+  * I increased CPU and RAM limits in Kubernetes, we still have resources available on our default node pool.
+  * We could also switch to a "Persistent SSD" for the Jenkins home directory. This should speed up IO.
+
 
 # 2020-05-27
 * Got feedback on b/157393846: 
