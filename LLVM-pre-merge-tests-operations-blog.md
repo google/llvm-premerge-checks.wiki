@@ -6,6 +6,12 @@
   * Jenkins logs did not contain anything insightful:
     `kubectl logs <pod name>  --namespace jenkins | less`
   * I killed the master process and let k8s restart it. The master is back online and immediately started building something.
+* I just saw another two instances of the `503 Service Temporarily Unavailable` message, 4 hours after fixing the last one.
+  * The event log of the pod shows >4400 errors of type `Readiness probe failed: HTTP probe failed with statuscode: 503` in the last month and 30 restarts. So something is definitely broken there :(
+  * And after waiting for 2 minutes it recovered automatically.
+  * As we have "only" 30 restarts for 4000 failed readyness probes, the service seems to recover most of the time.
+  * Hypothesis: Jenkins is sometimes too slow to respond to the health check so it fails.
+    * So I installed a server monitoring plugin: https://jenkins.llvm-merge-guard.org/monitoring . Maybe this gives us some data if we have a performance issue at our hands.
 
 # 2020-05-27
 * Got feedback on b/157393846: 
