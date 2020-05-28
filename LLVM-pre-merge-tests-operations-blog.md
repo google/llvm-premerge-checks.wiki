@@ -1,3 +1,12 @@
+# 2020-05-28
+* Jenkins master was offline: "503 Service Temporarily Unavailable".
+  * GCP reports Jenkins as "unavialable".
+  * Builds on Phabricator failed since last night: https://reviews.llvm.org/harbormaster/build/68946/
+    * It seems to have given up on those builds.
+  * Jenkins logs did not contain anything insightful:
+    `kubectl logs <pod name>  --namespace jenkins | less`
+  * I killed the master process and let k8s restart it. The master is back online and immediately started building something.
+
 # 2020-05-27
 * Got feedback on b/157393846: 
   * There are different APIs for storage access. For anonymous access we're supposed to use:  https://storage.googleapis.com/llvm-premerge-checks/results/amd64_windows_visualstudio-530/console-log.txt 
