@@ -16,7 +16,7 @@
   * http requests take up to 110 sec!
   * I increased CPU and RAM limits in Kubernetes, we still have resources available on our default node pool.
   * We could also switch to a "Persistent SSD" for the Jenkins home directory. This should speed up IO.
-
+  * I had to cancel a few Windows builds as they somehow got stuck as part of the master restart.
 
 # 2020-05-27
 * Got feedback on b/157393846: 
