@@ -1,3 +1,10 @@
+# 2020-05-29
+* Looking at the new metrics:
+  * Since increasing CPU and RAM limits, the [RAM usage has increased a bit](https://jenkins.llvm-merge-guard.org/monitoring?part=graph&graph=usedMemory), the [CPU usage has decreased](https://jenkins.llvm-merge-guard.org/monitoring?part=graph&graph=cpu), the [time spent on garbage collection has decreased](https://jenkins.llvm-merge-guard.org/monitoring?part=graph&graph=gc), GCP does not list any failed health checks any more and the [http errors has mostly disappeared](https://jenkins.llvm-merge-guard.org/monitoring?part=graph&graph=httpSystemErrors).
+  * So I suppose, this really was a resource issue.
+* One `apply patch` failed with [connection issues](https://jenkins.llvm-merge-guard.org/job/apply_patch/1661/console) with github. We should add a retry for that.
+* build infrastructure looks good.
+
 # 2020-05-28
 * Jenkins master was offline: "503 Service Temporarily Unavailable".
   * GCP reports Jenkins as "unavialable".
