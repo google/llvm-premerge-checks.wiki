@@ -1,3 +1,27 @@
+# 2020-08-06
+* Looked into stability of the master branch as that is crucial for the 
+  false-positive rate of pre-merge testing.
+  * We had several long-term build breakages on master, some lasting for several
+   days.
+  * Currently Polly is failing and 
+    [got fixed](https://groups.google.com/g/polly-dev/c/aBJ86Fcba5A). 
+  * I reverted https://reviews.llvm.org/D79219 to get the Windows build 
+    [green](https://buildkite.com/llvm-project/llvm-master-build/builds/781) 
+    again.
+  * I suppose we need to be actively monitoring the master branch and revert 
+    commits that brake it. However it's probably easier to point to failing 
+    buildbots as people are used to that.
+* The only proper solution is to have mandatory pre-merge testing in place so t
+  that it becomes really hard to break the master branch. However I do not see 
+  that happening in the current infrastructure and workflows.
+* With the goal of more stability on the master branch, I guess we need to 
+  look into options for automatic reverts of commits breaking master. But this 
+  means we need a solution where we can timely build and test every commit 
+  on master so we know what to revert. With Windows builds taking ~1 hour, 
+  bisecting is not really an option for a fast response.
+
+  
+
 # 2020-05-29
 * Looking at the new metrics:
   * Since increasing CPU and RAM limits, the [RAM usage has increased a bit](https://jenkins.llvm-merge-guard.org/monitoring?part=graph&graph=usedMemory), the [CPU usage has decreased](https://jenkins.llvm-merge-guard.org/monitoring?part=graph&graph=cpu), the [time spent on garbage collection has decreased](https://jenkins.llvm-merge-guard.org/monitoring?part=graph&graph=gc), GCP does not list any failed health checks any more and the [http errors has mostly disappeared](https://jenkins.llvm-merge-guard.org/monitoring?part=graph&graph=httpSystemErrors).
