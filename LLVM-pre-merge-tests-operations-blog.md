@@ -1,3 +1,9 @@
+# 2020-09-01
+
+* Removed Jenkins configuration, nodes, disk storage etc. For the reference:
+  last commit *with* Jenkins configuration is tagged
+  [`jenkins`](https://github.com/google/llvm-premerge-checks/releases/tag/jenkins).
+
 # 2020-08-06
 * Looked into stability of the master branch as that is crucial for the 
   false-positive rate of pre-merge testing.
