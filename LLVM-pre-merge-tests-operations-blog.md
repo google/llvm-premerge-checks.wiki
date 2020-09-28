@@ -1,5 +1,28 @@
-# 2020-09-01
+# 2020-09-28
+* All WIndows builds started failing on Friday 
+  * error message:
+    ```
+    # Removing C:\ws\w16n2-1\llvm-project\llvm-master-build
+    🚨 Error: Failed to remove "C:\ws\w16n2-1\llvm-project\llvm-master-build" (remove C:\ws\w16n2-1\llvm-project\llvm-master-build\build\.ninja_deps: The process cannot access the file because it is being used by another process.)
+    ```
+  * manually deleting files actually failed on buildkite-windows-16n2-1,
+    looks like some process still has open file handles
+  * debugged using Process explorer (`choco install procexp`) as Admin showed 
+    that there are two `ninja` proccesses still open, I killed both of them. 
+    After that I could delete the folders. The open file handle was: `\Device\HarddiskVolume7\ws\w1\llvm-project\premerge-checks\build\tools\clang\test\ARCMT\`
+  * I rebooted all machimes, Rebooting failed to automatically restart the 
+    docker containers on `buildkite-windows-32cpu-ssd-1`. 
+    I restarted it with ` windows_agent_start_buildkite.ps1`. The machines 
+    needed a few minutes to become visible in buildkite after a restart.
+  * Since all windows machines were affected, this seems to be a new change.
+    So far it's unclear what caused this and if this is solved now:
+    * the last change to 
+    [these tests](https://github.com/llvm/llvm-project/tree/master/clang/test/ARCMT)
+    was in August, to 
+    [the sources](https://github.com/llvm/llvm-project/tree/master/clang/lib/ARCMigrate) 
+    was in July
 
+# 2020-09-01
 * Removed Jenkins configuration, nodes, disk storage etc. For the reference:
   last commit *with* Jenkins configuration is tagged
   [`jenkins`](https://github.com/google/llvm-premerge-checks/releases/tag/jenkins).
