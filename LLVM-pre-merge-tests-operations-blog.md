@@ -4,11 +4,15 @@
 
 # 2021-05-04
 
-* Already running builds are cancelled when a new diff is uploaded for the same D# revision #278 
+* Already running builds are cancelled when a new diff is uploaded for the same D# revision [#278](https://github.com/google/llvm-premerge-checks/issues/278)
 
 # 2021-04-26
 
 * Added a separate 'service' queue to process lightweight tasks.
+
+# 2021-02-24
+
+* Updated phabricator rules to trigger builds on all revisions except known "other" repos. [#263](https://github.com/google/llvm-premerge-checks/issues/263)
 
 # 2020-09-28
 * All WIndows builds started failing on Friday 
