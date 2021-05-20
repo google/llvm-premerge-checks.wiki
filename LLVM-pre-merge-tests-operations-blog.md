@@ -1,6 +1,6 @@
 # 2021-05-20
 
-Updated windows instances: added a few n2d instances instead of e2 that were quite slow. Added 'machine_type' to agent metadata.
+* Updated windows instances: added a few n2d instances instead of e2 that were quite slow. Added 'machine_type' to agent metadata.
 
 # 2021-05-17
 
