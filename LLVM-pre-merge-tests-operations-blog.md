@@ -1,3 +1,7 @@
+# 2021-05-20
+
+Updated windows instances: added a few n2d instances instead of e2 that were quite slow. Added 'machine_type' to agent metadata.
+
 # 2021-05-17
 
 * Updated linux agents nodes. The biggest change now they don't use external SSD but bootstrap disk is SSD. Node type changed from n1-standard-32 to e2-standard-32.
