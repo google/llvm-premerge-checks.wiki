@@ -1,3 +1,38 @@
+# 2022-01-19
+
+Updated k8s deployment from PR https://github.com/google/llvm-premerge-checks/pull/380:
+
+1. checkout PR locally
+```
+git fetch origin pull/380/head:pr380
+git checkout pr380
+```
+
+2. apply changes from kubernetes/buildkite/linux-agents.yaml to kubernetes/buildkite/linux-agents-test.yaml 
+
+3. build and deploy docker image `sudo ./containers/build_deploy.sh buildkite-premerge-debian`
+
+4. apply changes to linux-agents-test deployment `kubectl apply -f kubernetes/buildkite/linux-agents-test.yaml`
+
+5. start new build on "main" https://buildkite.com/llvm-project/llvm-main with additional parameters:
+
+```
+ph_linux_agents={"queue": "linux-test"}
+ph_skip_windows=yes
+ph_skip_generated=yes
+```
+
+6. connected manually to agent to verify that buildkite uses the intended folder
+`kubectl exec -it linux-agents-test-7c7ddf5c88-w9t62  -n buildkite -- /bin/bash`
+
+7. waited for build to succeed https://buildkite.com/llvm-project/llvm-main/builds/4121#7dd1104c-402d-4f98-8dca-8ccc4055607c
+
+8. merged PR
+
+9. updated image label to "stable" in GCP interface
+
+10. updated stable deployment `kubectl apply -f kubernetes/buildkite/linux-agents.yaml`
+
 # 2021-05-20
 
 * Updated windows instances: added a few n2d instances instead of e2 that were quite slow. Added 'machine_type' to agent metadata.
